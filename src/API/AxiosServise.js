@@ -1,0 +1,18 @@
+import axiosInstance from "./AxiosInstance";
+
+const axiosService = async(httpMethod,url,reqBody)=>{
+    try{
+        const response = await axiosInstance({
+            method:httpMethod,
+            url:url,
+            data:reqBody
+        })
+        return response
+    }
+    catch(err){
+        console.log(err);
+        throw err
+    }
+}
+
+export default axiosService
